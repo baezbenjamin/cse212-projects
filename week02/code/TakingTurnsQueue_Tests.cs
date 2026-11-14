@@ -12,7 +12,7 @@ public class TakingTurnsQueueTests
     // run until the queue is empty
     // Expected Result: Bob, Tim, Sue, Bob, Tim, Sue, Tim, Sue, Tim, Tim
     // Defect(s) Found: 
-    public void TestTakingTurnsQueue_FiniteRepetition()
+    public void TestTakingTurnsQueue_FiniteRepetition() //didnt pass
     {
         var bob = new Person("Bob", 2);
         var tim = new Person("Tim", 5);
@@ -22,7 +22,7 @@ public class TakingTurnsQueueTests
 
         var players = new TakingTurnsQueue();
         players.AddPerson(bob.Name, bob.Turns);
-        players.AddPerson(tim.Name, tim.Turns);
+        players.AddPerson(tim.Name, tim.Turns); //didnt pass
         players.AddPerson(sue.Name, sue.Turns);
 
         int i = 0;
@@ -34,7 +34,7 @@ public class TakingTurnsQueueTests
             }
 
             var person = players.GetNextPerson();
-            Assert.AreEqual(expectedResult[i].Name, person.Name);
+            Assert.AreEqual(expectedResult[i].Name, person.Name); //didnt pass
             i++;
         }
     }
@@ -62,7 +62,7 @@ public class TakingTurnsQueueTests
         for (; i < 5; i++)
         {
             var person = players.GetNextPerson();
-            Assert.AreEqual(expectedResult[i].Name, person.Name);
+            Assert.AreEqual(expectedResult[i].Name, person.Name); //didnt pass
         }
 
         players.AddPerson("George", 3);
@@ -104,7 +104,7 @@ public class TakingTurnsQueueTests
         for (int i = 0; i < 10; i++)
         {
             var person = players.GetNextPerson();
-            Assert.AreEqual(expectedResult[i].Name, person.Name);
+            Assert.AreEqual(expectedResult[i].Name, person.Name); //didnt pass
         }
 
         // Verify that the people with infinite turns really do have infinite turns.
@@ -132,7 +132,7 @@ public class TakingTurnsQueueTests
         for (int i = 0; i < 10; i++)
         {
             var person = players.GetNextPerson();
-            Assert.AreEqual(expectedResult[i].Name, person.Name);
+            Assert.AreEqual(expectedResult[i].Name, person.Name); //didnt pass
         }
 
         // Verify that the people with infinite turns really do have infinite turns.
