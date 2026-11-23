@@ -66,8 +66,70 @@ public static class SetsAndMaps
     /// </summary>
     public static bool IsAnagram(string word1, string word2)
     {
-        // TODO Problem 3 - ADD YOUR CODE HERE
-        return false;
+        string NormalizedWord1 = "";
+        foreach (char letter in word1)
+        {
+            if (letter != ' ')
+            {
+                NormalizedWord1 = NormalizedWord1 + letter;
+            }
+        }
+        NormalizedWord1 = NormalizedWord1.ToLower();
+        string NormalizedWord2 = "";
+        foreach (char letter in word2)
+        {
+            if (letter != ' ')
+            {
+                NormalizedWord2 = NormalizedWord2 + letter;
+            }
+        }
+        NormalizedWord2 = NormalizedWord2.ToLower();
+        var Dictionary1 = new Dictionary<int, char>();
+        for (int i = 0; i < NormalizedWord1.Length; i++)
+        {
+            Dictionary1.Add(i, NormalizedWord1[i]);
+        }
+        var Dictionary2 = new Dictionary<int, char>();
+        for (int i = 0; i < NormalizedWord2.Length; i++)
+        {
+            Dictionary2.Add(i, NormalizedWord2[i]);
+        }
+        if (Dictionary1.Count == Dictionary2.Count)
+        {
+            for (int i = 0; i < Dictionary1.Count; i++)
+            {
+                for (int j = 0; j < Dictionary1.Count; j++)
+                {
+                    if (Dictionary1[i] == Dictionary2[j])
+                    {
+                        Dictionary1[i] = ' ';
+                        Dictionary2[j] = ' ';
+                    }
+                }
+            }
+            char CommonChar = ' ';
+            for (int k = 0; k < Dictionary2.Count; k++)
+            {
+                if (Dictionary2[k] != CommonChar)
+                {
+                    CommonChar = Dictionary2[k];
+                    break;
+                }
+            }
+            Console.WriteLine(CommonChar);
+            if (CommonChar == ' ')
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+        else
+        {
+            return false;
+        }
     }
 
     /// <summary>

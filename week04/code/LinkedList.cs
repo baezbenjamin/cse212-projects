@@ -109,6 +109,16 @@ public class LinkedList : IEnumerable<int>
     public void Remove(int value)
     {
         // TODO Problem 3
+        Node newNode = new(value);
+        // linkedList.Remove(newNode);
+        var i = 0;
+        while (i == 0)
+        {
+            if (_head == newNode)
+            {
+                
+            }
+        }
     }
 
     /// <summary>
@@ -168,8 +178,10 @@ public class LinkedList : IEnumerable<int>
     }
 }
 
-public static class IntArrayExtensionMethods {
-    public static string AsString(this IEnumerable array) {
+public static class IntArrayExtensionMethods
+{
+    public static string AsString(this IEnumerable array)
+    {
         return "<IEnumerable>{" + string.Join(", ", array.Cast<int>()) + "}";
     }
 }
