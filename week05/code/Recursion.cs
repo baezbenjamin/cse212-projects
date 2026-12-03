@@ -14,8 +14,15 @@ public static class Recursion
     /// </summary>
     public static int SumSquaresRecursive(int n)
     {
-        // TODO Start Problem 1
-        return 0;
+        int result = n * n;
+        if (n <= 0)
+        {
+            return 0;
+        }
+        else
+        {
+            return result + SumSquaresRecursive(n - 1);
+        }
     }
 
     /// <summary>
@@ -39,7 +46,18 @@ public static class Recursion
     /// </summary>
     public static void PermutationsChoose(List<string> results, string letters, int size, string word = "")
     {
-        // TODO Start Problem 2
+        if (word.Length == size)
+        {
+            results.Add(word);
+        }
+        else
+        {
+            for (var i = 0; i < letters.Length; i++)
+            {
+                var lettersLeft = letters.Remove(i, 1);
+                PermutationsChoose(results, lettersLeft, size, word + letters[i]);
+            }
+        }
     }
 
     /// <summary>
@@ -96,10 +114,18 @@ public static class Recursion
         if (s == 3)
             return 4;
 
-        // TODO Start Problem 3
+        if (remember == null)
+        {
+            remember = new Dictionary<int, decimal>();
+        }
+        if (remember.ContainsKey(s))
+        {
+            return remember[s];
+        }
 
         // Solve using recursion
-        decimal ways = CountWaysToClimb(s - 1) + CountWaysToClimb(s - 2) + CountWaysToClimb(s - 3);
+        decimal ways = CountWaysToClimb(s - 1, remember) + CountWaysToClimb(s - 2, remember) + CountWaysToClimb(s - 3, remember);
+        remember[s] = ways;
         return ways;
     }
 
@@ -118,7 +144,30 @@ public static class Recursion
     /// </summary>
     public static void WildcardBinary(string pattern, List<string> results)
     {
-        // TODO Start Problem 4
+        bool containsWildCard = false;
+        for (int i = 0; i < pattern.Length; i++)
+        {
+            if (pattern[i] == '*')
+            {
+                containsWildCard = true;
+                continue;
+            }
+        }
+
+        if (pattern.Length == 0 || containsWildCard == false)
+        {
+            results.Add(pattern);
+        }
+        else
+        {
+            int index1 = pattern.IndexOf('*');
+
+            string newPattern1 = pattern[..index1] + "1" + pattern[(index1 + 1)..];
+            string newPattern2 = pattern[..index1] + "0" + pattern[(index1 + 1)..];
+
+            WildcardBinary(newPattern1, results);
+            WildcardBinary(newPattern2, results);
+        }
     }
 
     /// <summary>
